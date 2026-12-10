@@ -1,6 +1,6 @@
 # Diagramas de clases por caso de uso — Mermaid
 
-Versiones Mermaid complementarias del diseño original. Los diagramas PNG se muestran en el [README principal](../README.md). Los diseños editables originales están en [Diagramas.drawio](../Diagramas.drawio).
+Versiones Mermaid de los casos de uso, también disponibles en el [README principal](../README.md). Las [imágenes originales](../img/) se conservan como referencia. Los diseños editables originales están en [Diagramas.drawio](../Diagramas.drawio).
 
 #### CU01 — Login / Logout
 ```mermaid
