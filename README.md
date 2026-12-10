@@ -1,4 +1,50 @@
-# Becas IDH — MVC Vanilla (PHP + MySQL)
+# Scholarship Design Patterns · Becas IDH
+
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![MVC](https://img.shields.io/badge/Architecture-MVC-2563EB?style=flat-square)
+![UML](https://img.shields.io/badge/Modeling-UML-64748B?style=flat-square)
+
+> **Project overview (EN):** Academic scholarship management system exploring Chain of Responsibility and Observer patterns in a PHP MVC architecture.
+
+## Problema y objetivos
+
+El caso académico aborda la gestión de convocatorias de becas universitarias, postulaciones, revisión documental, evaluación y publicación de resultados. Esta versión incorpora patrones de diseño para separar responsabilidades y organizar la lógica de validación y publicación.
+
+**Versión relacionada:** [scholarship-management-system](https://github.com/IngElmer10/scholarship-management-system).
+
+## Casos de uso documentados
+
+| Código | Proceso |
+| --- | --- |
+| CU01 | Inicio y cierre de sesión |
+| CU02 | Gestionar convocatorias |
+| CU03 | Registrar postulación |
+| CU04 | Cargar documentación |
+| CU05 | Revisar documentación |
+| CU06 | Evaluar postulante |
+| CU07 | Consultar estado de postulación |
+| CU08 | Publicar resultados |
+
+Los ocho casos cuentan con diagramas de clases en este README. El detalle funcional y el código deben consultarse para verificar el alcance de cada flujo.
+
+## Competencias aplicadas
+
+- Análisis funcional y reglas de negocio.
+- Modelado UML y diseño de arquitectura MVC.
+- Diseño relacional y consultas SQL.
+- Documentación de procesos y validaciones.
+
+## Patrones incorporados en el código
+
+| Patrón | Aplicación | Evidencia |
+| --- | --- | --- |
+| Chain of Responsibility | Validación de duplicado, extensión y tamaño de archivos | [Validadores](app/patterns/cadena_responsabilidad/) · [Controlador](app/controllers/documento/DocumentoController.php) |
+| Observer | Actualización de estados, auditoría y registro de notificaciones al publicar resultados | [Observadores](app/patterns/observador/) · [Controlador](app/controllers/resultado/ResultadoController.php) |
+
+El notificador de estudiantes registra la acción en un archivo de log; no implica envío real de correo.
+
+## Descripción
 
 Sistema académico para **gestión de postulación y evaluación de Becas IDH (UAGRM)**, implementado con **arquitectura MVC sin framework**.
 
@@ -13,10 +59,10 @@ Sistema académico para **gestión de postulación y evaluación de Becas IDH (U
 - **Paquetes implementados** (consistentes en controllers/models/views):
   - `auth`
   - `convocatoria`
-  - `documento` (placeholder)
-  - `evaluacion` (placeholder)
+  - `documento`
+  - `evaluacion`
 
-## Casos de uso implementados
+## Detalle de los casos de uso CU01 y CU02
 
 ### CU01 — Login / Logout
 
@@ -28,7 +74,7 @@ Sistema académico para **gestión de postulación y evaluación de Becas IDH (U
 - **Sesión segura**:
   - regeneración de ID al iniciar sesión
   - logout con destrucción de sesión
-  - protección CSRF en formularios POST
+  - el ejercicio académico no utiliza protección CSRF
 - **Menú por rol** (`/dashboard`): habilita opciones según `$_SESSION['user']['rol']`
 
 Usuario seed (Admin):
@@ -57,10 +103,16 @@ Validaciones (flujos alternos):
 
 Script SQL: `database/becas_idh.sql`
 
-Tablas incluidas para CU01 + CU02:
+Tablas incluidas en el script SQL:
 - `usuarios`
 - `convocatorias`
 - `requisitos`
+- `postulaciones`
+- `documentos`
+- `evaluaciones`
+- `resultados`
+
+![Modelo de base de datos](./img/db.png)
 
 ## Configuración
 
@@ -102,14 +154,14 @@ Luego abre:
 - PDO con prepared statements
 - Cookies de sesión con `HttpOnly` y `SameSite=Lax`
 
-> Nota de presentación: por requerimiento del docente, **no se usa CSRF** y las contraseñas se comparan en **texto plano** (no recomendado en producción).
+> Nota de presentación: por requerimiento del docente, **no se usa CSRF** y las contraseñas se comparan en **texto plano**. Limitar a pruebas locales con datos ficticios; antes de cualquier despliegue se requiere hash seguro de contraseñas, protección CSRF y revisión de seguridad.
 
 ## Diagramas (Mermaid)
 
 ### Diagramas de clases por CU (MVC real)
 
 #### CU01 — Login / Logout
-!img[CU01](./img/CU01-Login-Logout.png)
+![CU01](./img/CU01-Login-Logout.png)
 ```mermaid
 classDiagram
 direction LR
@@ -606,7 +658,7 @@ EstadoController --> EstadoVerView
 ResultadoController --> ResultadoIndexView
 ```
 
-## Patrones de diseño recomendados (sin Singleton)
+## Propuestas adicionales de patrones de diseño (sin Singleton)
 
 Para evolucionar el proyecto sin “sobre-ingeniería”, estos patrones son útiles:
 
